@@ -6,27 +6,31 @@ import MovieList from "./components/MovieList";
 const addMovie = (movieList, movie) => [...movieList, movie];
 const addActor = (actorList,actor) =>[...actorList,actor];
 
+/*
 // pure function to delete a movie 
 const deleteMovie = (movieList, id) => 
 	movieList.filter((movie) => movie.id !== id);
 const deleteActor=(actorList,id) =>
 	actorList.filter((actor) => actor.id !==id);
-
+*/
 // define an array of initial movies 
+
 const initialMovies = [ 
 	{ id: 1, name: "Wizard of Oz", year: 1939 }
 	, { id: 2, name: "The Matrix", year: 1999 }
-	,]
+	, { id: 3, name: "Wicked", year: 2024 }
+	, { id: 4, name: "The Goodfather", year: 1972 }]
 	;
-const arrayActor = [
+/*const arrayActor = [
 	{id:1, name: "Leonardo DiCaprio"},
 ];
+*/
 
 const App = () => {
 // state variable, setter, and initial value for movies 
 
 const [movies, setMovies] = useState(initialMovies);
-const [actors, setActors] = useState(arrayActor);
+//const [actors, setActors] = useState(arrayActor);
 
 // event handler that uses a pure function to add a movie 
 
@@ -34,17 +38,18 @@ const handleAddMovie = () =>
 	setMovies(
 				addMovie(movies, { id: 3, name: "Inception", year: 2010 }) 
 			);
-const handleAddActor =()=>
+/*const handleAddActor =()=>
 	setActors(
 		addActor(actors,{id:2,name:"Jeremy Pope"})
 	);
-
+*/
+	/*
 // event handler that uses a pure function to delete a movie 
 const handleDeleteMovie = (id) => 
 	setMovies(deleteMovie(movies, id));
 const handleDeleteActor =(id) =>
 	setActors(deleteActor(actors,id));
-
+*/
 
 // return JSX for the App component 
 	return ( 
@@ -53,17 +58,12 @@ const handleDeleteActor =(id) =>
 				<h1>My Movies</h1>
 			</header> 
 			<main className="main-content"> 
-				<MovieList 
+				<MovieList
 					movies={movies} 
-					actors={actors}
-					onAddMovie={handleAddMovie} 
-					onAddActor={handleAddActor}
-					onDelete={handleDeleteMovie}
-					onDeleteActor={handleDeleteActor}
 				/>
 			</main> 
 			<footer className="footer"> 
-				<p>© My Movies. All rights reserved.</p>
+				<p>© {new Date().getFullYear()} My Movies. All rights reserved.</p>
 			</footer> 
 		</div> 
 		); 
